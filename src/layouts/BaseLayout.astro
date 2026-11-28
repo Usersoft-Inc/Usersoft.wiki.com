@@ -10,13 +10,23 @@ const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname.replace(base, '/');
 ---
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="xsystem">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#10131b" />
     <title>{title} · Usersoft Wiki</title>
+    <script is:inline>
+      (() => {
+        try {
+          const theme = localStorage.getItem('usersoft-wiki-theme');
+          const language = localStorage.getItem('usersoft-wiki-language');
+          if (theme) document.documentElement.dataset.theme = theme;
+          if (language === 'en') document.documentElement.lang = 'en';
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -25,17 +35,90 @@ const currentPath = Astro.url.pathname.replace(base, '/');
         <span>Usersoft <b>Wiki</b><small>KNOWLEDGE BASE</small></span>
       </a>
       <nav class="top-nav" aria-label="Основная навигация">
-        <a class:list={[{ active: currentPath === '/' }]} href={base}>Главная</a>
-        <a class:list={[{ active: currentPath.startsWith('/products') }]} href={`${base}products/`}>Продукты</a>
-        <a class:list={[{ active: currentPath.startsWith('/docs') }]} href={`${base}docs/`}>Документация</a>
-        <a class:list={[{ active: currentPath.startsWith('/about') }]} href={`${base}about/`}>О компании</a>
+        <a data-i18n="nav-home" class:list={[{ active: currentPath === '/' }]} href={base}>Главная</a>
+        <a data-i18n="nav-products" class:list={[{ active: currentPath.startsWith('/products') }]} href={`${base}products/`}>Продукты</a>
+        <a data-i18n="nav-docs" class:list={[{ active: currentPath.startsWith('/docs') }]} href={`${base}docs/`}>Документация</a>
+        <a data-i18n="nav-about" class:list={[{ active: currentPath.startsWith('/about') }]} href={`${base}about/`}>О компании</a>
       </nav>
-      <span class="header-note">OFFICIAL KNOWLEDGE BASE</span>
+      <div class="header-tools">
+        <label class="sr-only" for="theme-select">Тема оформления</label>
+        <select id="theme-select" class="theme-select" aria-label="Тема оформления">
+          <option value="xsystem">XSystem</option>
+          <option value="matrix">Matrix</option>
+          <option value="hacker">Hacker</option>
+          <option value="cherry">Cherry</option>
+          <option value="mint">Mint</option>
+          <option value="coffee">Coffee</option>
+        </select>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+      </div>
     </header>
     <main><slot /></main>
     <footer class="site-footer">
       <span>© {new Date().getFullYear()} Usersoft Incorporated</span>
-      <span>Документация и история программных продуктов</span>
+      <span data-i18n="footer-note">Документация и история программных продуктов</span>
     </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const themeSelect = document.getElementById('theme-select');
+        const languageButton = document.getElementById('language-toggle');
+        const translations = {
+          'nav-home': { ru: 'Главная', en: 'Home' },
+          'nav-products': { ru: 'Продукты', en: 'Products' },
+          'nav-docs': { ru: 'Документация', en: 'Documentation' },
+          'nav-about': { ru: 'О компании', en: 'About' },
+          'footer-note': { ru: 'Документация и история программных продуктов', en: 'Software documentation and product history' },
+          'home-title': { ru: 'Технологии. История. Документация.', en: 'Technology. History. Documentation.' },
+          'home-lead': { ru: 'Единое пространство знаний о программных продуктах Usersoft, их развитии, возможностях и технических особенностях.', en: 'A central knowledge space for Usersoft software, its evolution, capabilities, and technical details.' },
+          'home-products': { ru: 'Исследовать продукты', en: 'Explore products' },
+          'home-about': { ru: 'О Usersoft', en: 'About Usersoft' },
+          'catalog-title': { ru: 'Каталог продуктов', en: 'Product catalogue' },
+          'catalog-all': { ru: 'Все продукты', en: 'All products' },
+          'manifesto-title': { ru: 'Не просто список программ. Контекст каждого проекта.', en: 'More than a list of apps. The context behind every project.' },
+          'products-title': { ru: 'Продукты Usersoft.', en: 'Usersoft products.' },
+          'products-lead': { ru: 'Программные инструменты, приложения и системные проекты. Статус каждого продукта указан отдельно.', en: 'Software tools, applications, and system projects. Each product has a clearly stated status.' },
+          'about-title': { ru: 'Создаём инструменты. Строим систему.', en: 'Building tools. Creating a system.' },
+          'about-lead': { ru: 'Usersoft Incorporated — пространство разработки программных продуктов и инструментов, объединённых общей экосистемой.', en: 'Usersoft Incorporated is a software development environment bringing products and tools together in one ecosystem.' },
+          'docs-title': { ru: 'Документация и статьи.', en: 'Documentation and articles.' },
+          'docs-lead': { ru: 'История проектов, технические сведения и редакционные материалы. Каждая статья хранится отдельно в Markdown.', en: 'Project histories, technical references, and editorial materials. Each article is stored as a separate Markdown file.' },
+          'docs-search-label': { ru: 'Поиск по документации', en: 'Search documentation' },
+          'docs-search-placeholder': { ru: 'Название, продукт или тема...', en: 'Title, product, or topic...' },
+          'docs-open': { ru: 'Открыть статью ↗', en: 'Read article ↗' },
+          'docs-empty': { ru: 'По этому запросу ничего не найдено.', en: 'No results found for this query.' }
+        };
+        const applyLanguage = (language) => {
+          root.lang = language;
+          document.querySelectorAll('[data-i18n]').forEach((element) => {
+            const key = element.getAttribute('data-i18n');
+            const value = translations[key]?.[language];
+            if (value) element.textContent = value;
+          });
+          const search = document.getElementById('docs-search');
+          if (search) search.setAttribute('placeholder', language === 'en' ? 'Title, product, or topic...' : 'Название, продукт или тема...');
+          if (languageButton) {
+            languageButton.textContent = language === 'en' ? 'RU' : 'EN';
+            languageButton.setAttribute('aria-label', language === 'en' ? 'Переключить на русский' : 'Switch to English');
+          }
+          try { localStorage.setItem('usersoft-wiki-language', language); } catch {}
+        };
+        const applyTheme = (theme) => {
+          root.dataset.theme = theme;
+          if (themeSelect) themeSelect.value = theme;
+          try { localStorage.setItem('usersoft-wiki-theme', theme); } catch {}
+        };
+        let language = root.lang === 'en' ? 'en' : 'ru';
+        try {
+          language = localStorage.getItem('usersoft-wiki-language') || language;
+          applyTheme(localStorage.getItem('usersoft-wiki-theme') || 'xsystem');
+        } catch {}
+        applyLanguage(language);
+        themeSelect?.addEventListener('change', () => applyTheme(themeSelect.value));
+        languageButton?.addEventListener('click', () => {
+          language = language === 'ru' ? 'en' : 'ru';
+          applyLanguage(language);
+        });
+      })();
+    </script>
   </body>
 </html>
