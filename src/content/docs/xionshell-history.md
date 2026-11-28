@@ -1,5 +1,5 @@
 ---
-title: XionShell: история проекта
+title: 'XionShell: история проекта'
 description: История командной оболочки Usersoft и её известных интерфейсных названий.
 category: История проектов
 product: XionShell
