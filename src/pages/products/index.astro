@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { products } from '../../data/products';
+const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout title="Продукты" description="Каталог программных продуктов Usersoft Incorporated.">
   <section class="page-intro">
@@ -10,7 +11,7 @@ import { products } from '../../data/products';
   </section>
   <section class="catalog-list">
     {products.map((product, index) => (
-      <article class="catalog-item" id={product.slug}>
+      <a class="catalog-item" id={product.slug} href={`${base}products/${product.slug}/`}>
         <div class="catalog-number">{String(index + 1).padStart(2, '0')}</div>
         <div class="catalog-main">
           <div class="catalog-meta"><span>{product.category}</span><span class:list={['status', product.status.toLowerCase()]}>{product.status === 'Released' ? 'Выпущен' : product.status === 'Development' ? 'В разработке' : 'Планируется'}</span></div>
@@ -18,7 +19,7 @@ import { products } from '../../data/products';
           <div class="tags">{product.tags.map(tag => <span>{tag}</span>)}</div>
         </div>
         <span class="catalog-symbol">↗</span>
-      </article>
+      </a>
     ))}
   </section>
 </BaseLayout>
