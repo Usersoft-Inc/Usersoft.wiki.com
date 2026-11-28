@@ -15,7 +15,7 @@ const statusLabel = product.status === 'Released' ? 'Выпущен' : product.s
 ---
 <BaseLayout title={product.name} description={product.summary}>
   <section class="product-hero">
-    <a class="back-link" href={`${base}products/`}>← Все продукты</a>
+    <a class="back-link" href={`${base}products/`}><span data-i18n="back-products">← Все продукты</span></a>
     <div class="eyebrow">{product.category} / USERSOFT PRODUCT</div>
     <div class="product-title-row"><div><h1>{product.name}</h1><p>{product.summary}</p></div><span class:list={['status', product.status.toLowerCase()]}>{statusLabel}</span></div>
     <p class="product-intro">{detail.intro}</p>
@@ -23,25 +23,25 @@ const statusLabel = product.status === 'Released' ? 'Выпущен' : product.s
   </section>
   <section class="detail-layout">
     <aside class="detail-nav">
-      <span class="eyebrow">ON THIS PAGE</span>
-      <a href="#history">История проекта</a>
-      <a href="#architecture">Технические сведения</a>
-      <a href="#versions">Версии</a>
+      <span class="eyebrow" data-i18n="on-this-page">ON THIS PAGE</span>
+      <a href="#history" data-i18n="history-label">История проекта</a>
+      <a href="#architecture" data-i18n="technical-label">Технические сведения</a>
+      <a href="#versions" data-i18n="versions-label">Версии</a>
     </aside>
     <div class="detail-content">
       <section id="history" class="detail-section">
-        <div class="eyebrow">01 / HISTORY</div><h2>История проекта</h2>
+        <div class="eyebrow">01 / HISTORY</div><h2 data-i18n="history-label">История проекта</h2>
         {detail.history.map(item => <p>{item}</p>)}
       </section>
       <section id="architecture" class="detail-section">
-        <div class="eyebrow">02 / TECHNICAL OVERVIEW</div><h2>Технические сведения</h2>
+        <div class="eyebrow">02 / TECHNICAL OVERVIEW</div><h2 data-i18n="technical-label">Технические сведения</h2>
         <ul>{detail.architecture.map(item => <li>{item}</li>)}</ul>
       </section>
       <section id="versions" class="detail-section">
-        <div class="eyebrow">03 / RELEASE HISTORY</div><h2>Версии</h2>
-        {detail.versions.length ? <div class="version-list">{detail.versions.map(version => <article class="version-row"><strong>{version.version}</strong><div><span>{version.status}</span><p>{version.note}</p></div></article>)}</div> : <p>Подтверждённые публичные версии пока не указаны.</p>}
+        <div class="eyebrow">03 / RELEASE HISTORY</div><h2 data-i18n="versions-label">Версии</h2>
+        {detail.versions.length ? <div class="version-list">{detail.versions.map(version => <article class="version-row"><strong>{version.version}</strong><div><span>{version.status}</span><p>{version.note}</p></div></article>)}</div> : <p data-i18n="no-versions">Подтверждённые публичные версии пока не указаны.</p>}
       </section>
-      {detail.notes && <aside class="editorial-note"><strong>Примечание редакции</strong><p>{detail.notes}</p></aside>}
+      {detail.notes && <aside class="editorial-note"><strong data-i18n="editorial-note">Примечание редакции</strong><p>{detail.notes}</p></aside>}
       <div class="source-note">Материал Usersoft Wiki. Статусы и сведения отражают известное состояние проекта на момент подготовки статьи.</div>
     </div>
   </section>
