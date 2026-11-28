@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { products } from '../../data/products';
+---
+<BaseLayout title="Продукты" description="Каталог программных продуктов Usersoft Incorporated.">
+  <section class="page-intro">
+    <div class="eyebrow">USERSOFT / ECOSYSTEM</div>
+    <h1>Продукты <em>Usersoft.</em></h1>
+    <p>Программные инструменты, приложения и системные проекты. Статус каждого продукта указан отдельно.</p>
+  </section>
+  <section class="catalog-list">
+    {products.map((product, index) => (
+      <article class="catalog-item" id={product.slug}>
+        <div class="catalog-number">{String(index + 1).padStart(2, '0')}</div>
+        <div class="catalog-main">
+          <div class="catalog-meta"><span>{product.category}</span><span class:list={['status', product.status.toLowerCase()]}>{product.status === 'Released' ? 'Выпущен' : product.status === 'Development' ? 'В разработке' : 'Планируется'}</span></div>
+          <h2>{product.name}</h2><p>{product.summary}</p><p class="catalog-description">{product.description}</p>
+          <div class="tags">{product.tags.map(tag => <span>{tag}</span>)}</div>
+        </div>
+        <span class="catalog-symbol">↗</span>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
