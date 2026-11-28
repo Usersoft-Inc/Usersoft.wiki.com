@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/docs.css';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('docs', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <article class="doc-article">
+    <a class="back-link" href={`${base}docs/`}>← Все материалы</a>
+    <header class="doc-header">
+      <div class="eyebrow">{entry.data.category}{entry.data.product ? ` / ${entry.data.product}` : ''}</div>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.description}</p>
+      {entry.data.updated && <span class="doc-updated">Обновлено: {entry.data.updated}</span>}
+    </header>
+    <div class="doc-body"><Content /></div>
+    <footer class="doc-footer">Usersoft Wiki · Материал базы знаний</footer>
+  </article>
+</BaseLayout>
