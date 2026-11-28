@@ -1,6 +1,6 @@
 ---
 title: 'XMD & XMD Commander'
-description: Desktop-продолжение XionShell: командная среда Windows и интегрированный файловый менеджер.
+description: 'Desktop-продолжение XionShell: командная среда Windows и интегрированный файловый менеджер.'
 category: Продукты
 product: XMD & XMD Commander
 updated: '2026-11-28'
