@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = 'Usersoft Wiki', description = 'Официальная энциклопедия программных продуктов Usersoft Incorporated.' } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#10131b" />
+    <title>{title} · Usersoft Wiki</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark">U</span>
+        <span>Usersoft <b>Wiki</b><small>KNOWLEDGE BASE</small></span>
+      </a>
+      <nav class="top-nav" aria-label="Основная навигация">
+        <a class:list={[{ active: currentPath === '/' }]} href="/">Главная</a>
+        <a class:list={[{ active: currentPath.startsWith('/products') }]} href="/products/">Продукты</a>
+        <a class:list={[{ active: currentPath.startsWith('/about') }]} href="/about/">О компании</a>
+      </nav>
+      <span class="header-note">OFFICIAL KNOWLEDGE BASE</span>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} Usersoft Incorporated</span>
+      <span>Документация и история программных продуктов</span>
+    </footer>
+  </body>
+</html>
