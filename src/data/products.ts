@@ -11,6 +11,8 @@ export interface Product {
   description: string;
   descriptionEn: string;
   tags: string[];
+  githubUrl?: string;
+  downloadUrl?: string;
 }
 
 export const products: Product[] = [
@@ -18,9 +20,9 @@ export const products: Product[] = [
     slug: 'xionshell', name: 'XionShell', category: 'Системные инструменты', categoryEn: 'System tools', status: 'Released',
     summary: 'Командная оболочка Windows с собственным интерфейсом и набором внутренних команд.',
     summaryEn: 'A Windows command shell with its own interface and set of internal commands.',
-    description: 'Самый ранний известный проект линейки. Разрабатывался на Python с использованием встроенных BAT-сценариев. XMD (Xion Command) и XSH CLI Terminal являются альтернативными названиями одного продукта и описываются в рамках этой страницы.',
-    descriptionEn: 'The earliest known project in the product line. Built with Python and embedded BAT scripts. XMD (Xion Command) and XSH CLI Terminal are alternative names for the same product and are documented on this page.',
-    tags: ['Python', 'Windows', 'Shell']
+    description: 'Ранний CLI-проект Usersoft, созданный на Python с использованием встроенных BAT-сценариев. XionShell стал основой для логического продолжения линейки — настольного приложения XMD.',
+    descriptionEn: 'An early Usersoft CLI project built with Python and embedded BAT scripts. XionShell became the foundation for XMD, the desktop successor in the same product line.',
+    tags: ['Python', 'Windows', 'CLI', 'Shell']
   },
   {
     slug: 'easyreserve', name: 'EasyReserve', category: 'Утилиты резервирования', categoryEn: 'Backup utilities', status: 'Released',
@@ -71,11 +73,13 @@ export const products: Product[] = [
     tags: ['Media', 'Viewer']
   },
   {
-    slug: 'wave-terminal', name: 'Wave Terminal', category: 'Системные инструменты', categoryEn: 'System tools', status: 'Development',
-    summary: 'Самостоятельная командная оболочка с перспективой интеграции продуктов Usersoft.',
-    summaryEn: 'An independent command shell designed for future integration with Usersoft products.',
-    description: 'Отдельный проект оболочки (Shell), а не диспетчер команд и не надстройка над CMD или PowerShell. Архитектура предусматривает собственную среду выполнения и дальнейшую интеграцию с продуктами экосистемы.',
-    descriptionEn: 'An independent Shell project, not a command dispatcher or a layer on top of CMD or PowerShell. Its architecture calls for its own execution environment and future integration with Usersoft products.',
-    tags: ['Shell', 'Terminal', 'Development']
+    slug: 'xmd', name: 'XMD & XMD Commander', category: 'Системные инструменты', categoryEn: 'System tools', status: 'Released',
+    summary: 'Настольная командная среда Windows и панельный файловый менеджер.',
+    summaryEn: 'A Windows desktop command environment and a panel-based file manager.',
+    description: 'XMD — Desktop-продолжение XionShell. В комплект входят основная командная среда XMD и XMD Commander: файловый менеджер, работающий как встроенный компонент и отдельное приложение.',
+    descriptionEn: 'XMD is the desktop successor to XionShell. The pack includes the main XMD command environment and XMD Commander, a file manager that works both as an integrated component and a standalone application.',
+    tags: ['Python', 'Windows', 'Desktop', 'CLI'],
+    githubUrl: 'https://github.com/Usersoft-Inc/XMD',
+    downloadUrl: 'https://github.com/Usersoft-Inc/XMD/releases/tag/XMD-V2.0'
   }
 ];
