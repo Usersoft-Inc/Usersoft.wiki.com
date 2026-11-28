@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { products } from '../data/products';
 const featured = products.slice(0, 4);
+const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout title="Главная">
   <section class="hero">
@@ -10,8 +11,8 @@ const featured = products.slice(0, 4);
       <h1>Технологии.<br /><em>История.</em> Документация.</h1>
       <p class="hero-lead">Единое пространство знаний о программных продуктах Usersoft, их развитии, возможностях и технических особенностях.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="/products/">Исследовать продукты <span>↗</span></a>
-        <a class="button button-quiet" href="/about/">О Usersoft</a>
+        <a class="button button-primary" href={`${base}products/`}>Исследовать продукты <span>↗</span></a>
+        <a class="button button-quiet" href={`${base}about/`}>О Usersoft</a>
       </div>
       <div class="hero-meta"><span>01 / KNOWLEDGE</span><span>RU · EN READY</span><span>EST. USERSOFT</span></div>
     </div>
@@ -24,15 +25,14 @@ const featured = products.slice(0, 4);
       <div class="art-grid"></div>
     </div>
   </section>
-
   <section class="section-block">
     <div class="section-heading">
       <div><div class="eyebrow">THE ECOSYSTEM</div><h2>Каталог продуктов</h2></div>
-      <a class="text-link" href="/products/">Все продукты <span>↗</span></a>
+      <a class="text-link" href={`${base}products/`}>Все продукты <span>↗</span></a>
     </div>
     <div class="product-grid">
       {featured.map((product, index) => (
-        <a class="product-card" href={`/products/#${product.slug}`}>
+        <a class="product-card" href={`${base}products/#${product.slug}`}>
           <div class="card-top"><span class="card-index">0{index + 1}</span><span class:list={['status', product.status.toLowerCase()]}>{product.status === 'Released' ? 'Выпущен' : product.status === 'Development' ? 'Разработка' : 'Планируется'}</span></div>
           <h3>{product.name}</h3><p>{product.summary}</p>
           <div class="card-bottom"><span>{product.category}</span><span class="card-arrow">↗</span></div>
@@ -40,7 +40,6 @@ const featured = products.slice(0, 4);
       ))}
     </div>
   </section>
-
   <section class="manifesto">
     <div class="eyebrow">ABOUT THIS WIKI</div>
     <h2>Не просто список программ.<br /><em>Контекст каждого проекта.</em></h2>
