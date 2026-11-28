@@ -20,6 +20,10 @@ const statusLabel = product.status === 'Released' ? 'Выпущен' : product.s
     <div class="product-title-row"><div><h1>{product.name}</h1><p>{product.summary}</p></div><span class:list={['status', product.status.toLowerCase()]}>{statusLabel}</span></div>
     <p class="product-intro">{detail.intro}</p>
     <div class="tags">{product.tags.map(tag => <span>{tag}</span>)}</div>
+    {(product.githubUrl || product.downloadUrl) && <div class="product-links">
+      {product.githubUrl && <a href={product.githubUrl} target="_blank" rel="noopener noreferrer"><span data-i18n="github-link">GitHub проекта</span></a>}
+      {product.downloadUrl && <a href={product.downloadUrl} target="_blank" rel="noopener noreferrer"><span data-i18n="download-link">Скачать релиз</span></a>}
+    </div>}
   </section>
   <section class="detail-layout">
     <aside class="detail-nav">
