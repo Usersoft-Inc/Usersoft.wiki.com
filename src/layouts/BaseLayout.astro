@@ -16,6 +16,7 @@ const currentPath = Astro.url.pathname.replace(base, '/');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#10131b" />
+    <link rel="icon" type="image/svg+xml" href={`${base}usersoft-logo.svg`} />
     <title>{title} · Usersoft Wiki</title>
     <script is:inline>
       (() => {
@@ -31,7 +32,7 @@ const currentPath = Astro.url.pathname.replace(base, '/');
   <body>
     <header class="site-header">
       <a class="brand" href={base}>
-        <span class="brand-mark">U</span>
+        <img class="brand-mark" src={`${base}usersoft-logo.svg`} alt="Usersoft" width="37" height="37" />
         <span>Usersoft <b>Wiki</b><small>KNOWLEDGE BASE</small></span>
       </a>
       <nav class="top-nav" aria-label="Основная навигация">
