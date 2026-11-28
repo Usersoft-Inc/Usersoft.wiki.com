@@ -14,8 +14,8 @@ const base = import.meta.env.BASE_URL;
       <a class="catalog-item" id={product.slug} href={`${base}products/${product.slug}/`}>
         <div class="catalog-number">{String(index + 1).padStart(2, '0')}</div>
         <div class="catalog-main">
-          <div class="catalog-meta"><span>{product.category}</span><span class:list={['status', product.status.toLowerCase()]}>{product.status === 'Released' ? 'Выпущен' : product.status === 'Development' ? 'В разработке' : 'Планируется'}</span></div>
-          <h2>{product.name}</h2><p>{product.summary}</p><p class="catalog-description">{product.description}</p>
+          <div class="catalog-meta"><span><span data-language="ru">{product.category}</span><span data-language="en">{product.categoryEn}</span></span><span class:list={['status', product.status.toLowerCase()]}><span data-language="ru">{product.status === 'Released' ? 'Выпущен' : product.status === 'Development' ? 'В разработке' : 'Планируется'}</span><span data-language="en">{product.status === 'Released' ? 'Released' : product.status === 'Development' ? 'In development' : 'Planned'}</span></span></div>
+          <h2>{product.name}</h2><p><span data-language="ru">{product.summary}</span><span data-language="en">{product.summaryEn}</span></p><p class="catalog-description"><span data-language="ru">{product.description}</span><span data-language="en">{product.descriptionEn}</span></p>
           <div class="tags">{product.tags.map(tag => <span>{tag}</span>)}</div>
         </div>
         <span class="catalog-symbol">↗</span>
