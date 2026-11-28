@@ -14,14 +14,14 @@ const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <article class="doc-article">
-    <a class="back-link" href={`${base}docs/`}>← Все материалы</a>
+    <a class="back-link" href={`${base}docs/`}><span data-i18n="back-docs">← Все материалы</span></a>
     <header class="doc-header">
       <div class="eyebrow">{entry.data.category}{entry.data.product ? ` / ${entry.data.product}` : ''}</div>
       <h1>{entry.data.title}</h1>
       <p>{entry.data.description}</p>
-      {entry.data.updated && <span class="doc-updated">Обновлено: {entry.data.updated}</span>}
+      {entry.data.updated && <span class="doc-updated"><span data-i18n="updated-label">Обновлено:</span> {entry.data.updated}</span>}
     </header>
     <div class="doc-body"><Content /></div>
-    <footer class="doc-footer">Usersoft Wiki · Материал базы знаний</footer>
+    <footer class="doc-footer"><span data-i18n="doc-footer">Usersoft Wiki · Материал базы знаний</span></footer>
   </article>
 </BaseLayout>
