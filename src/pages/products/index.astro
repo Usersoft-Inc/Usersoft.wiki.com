@@ -6,8 +6,8 @@ const base = import.meta.env.BASE_URL;
 <BaseLayout title="Продукты" description="Каталог программных продуктов Usersoft Incorporated.">
   <section class="page-intro">
     <div class="eyebrow">USERSOFT / ECOSYSTEM</div>
-    <h1>Продукты <em>Usersoft.</em></h1>
-    <p>Программные инструменты, приложения и системные проекты. Статус каждого продукта указан отдельно.</p>
+    <h1 data-i18n="products-title">Продукты Usersoft.</h1>
+    <p data-i18n="products-lead">Программные инструменты, приложения и системные проекты. Статус каждого продукта указан отдельно.</p>
   </section>
   <section class="catalog-list">
     {products.map((product, index) => (
