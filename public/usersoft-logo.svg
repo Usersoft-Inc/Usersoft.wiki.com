@@ -5,8 +5,10 @@
       <stop offset="1" stop-color="#bfc5d1"/>
     </linearGradient>
   </defs>
+  <g transform="translate(-11.5 0) scale(1.18 1)">
   <path fill="url(#u)" d="M16 10h27v54c0 20 7 30 21 30s21-10 21-30V10h27v56c0 35-17 52-48 52S16 101 16 66V10Z"/>
   <path d="m48 43 17 15-17 15M70 74h17" fill="none" stroke="#11141b" stroke-width="0"/>
   <path d="m48 43 17 15-17 15" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
   <path d="M73 74h16" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="square"/>
+  </g>
 </svg>
