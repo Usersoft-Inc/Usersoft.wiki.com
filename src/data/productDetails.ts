@@ -24,6 +24,7 @@ export const productDetails: Record<string, ProductDetail> = {
       { version: 'v1.0', status: 'Выпущена', note: 'Релизная версия XionShell.' },
       { version: 'v2.0', status: 'Выпущена', note: 'Релизная версия XionShell.' },
       { version: 'v2.1', status: 'Выпущена', note: 'Релизная версия XionShell.' },
+      { version: 'v2.2', status: 'Pre-release', note: 'Предварительная сборка, найденная в архиве исходников. Наличие сборки подтверждено, официальный публичный релиз не подтверждён.' },
       { version: 'v3.0', status: 'В разработке', note: 'Следующая версия XionShell; не относится к выпущенным релизам.' }
     ],
     notes: 'XMD — отдельное Desktop-приложение и логическое продолжение XionShell. Не следует смешивать названия и версии двух поколений.'
