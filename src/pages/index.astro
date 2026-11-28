@@ -32,7 +32,7 @@ const base = import.meta.env.BASE_URL;
     </div>
     <div class="product-grid">
       {featured.map((product, index) => (
-        <a class="product-card" href={`${base}products/#${product.slug}`}>
+        <a class="product-card" href={`${base}products/${product.slug}/`}>
           <div class="card-top"><span class="card-index">0{index + 1}</span><span class:list={['status', product.status.toLowerCase()]}>{product.status === 'Released' ? 'Выпущен' : product.status === 'Development' ? 'Разработка' : 'Планируется'}</span></div>
           <h3>{product.name}</h3><p>{product.summary}</p>
           <div class="card-bottom"><span>{product.category}</span><span class="card-arrow">↗</span></div>
