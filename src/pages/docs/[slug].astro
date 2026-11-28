@@ -3,10 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/docs.css';
 import { getCollection, render } from 'astro:content';
 
+const toDocSlug = (id: string) => id.replace(/\.md$/, '');
+
 export async function getStaticPaths() {
   const entries = await getCollection('docs', ({ data }) => !data.draft);
   return entries.map((entry) => ({
-    params: { slug: entry.id.replace(/\.md$/, '') },
+    params: { slug: toDocSlug(entry.id) },
     props: { entry }
   }));
 }
