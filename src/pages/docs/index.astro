@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const entries = (await getCollection('docs', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Документация" description="Статьи и техническая документация Usersoft Wiki.">
+  <section class="page-intro">
+    <div class="eyebrow">USERSOFT / KNOWLEDGE BASE</div>
+    <h1>Документация <em>и статьи.</em></h1>
+    <p>История проектов, технические сведения и редакционные материалы. Каждая статья хранится отдельно в Markdown.</p>
+  </section>
+  <section class="docs-browser">
+    <label class="docs-search-label" for="docs-search">Поиск по документации</label>
+    <input id="docs-search" class="docs-search" type="search" placeholder="Название, продукт или тема..." autocomplete="off" />
+    <div class="docs-results" id="docs-results" aria-live="polite">
+      {entries.map((entry) => (
+        <a class="docs-card" href={`${base}docs/${entry.slug}/`} data-search={`${entry.data.title} ${entry.data.description} ${entry.data.category} ${entry.data.product ?? ''}`.toLowerCase()}>
+          <div class="docs-card-meta"><span>{entry.data.category}</span>{entry.data.product && <span>{entry.data.product}</span>}</div>
+          <h2>{entry.data.title}</h2>
+          <p>{entry.data.description}</p>
+          <span class="docs-card-open">Открыть статью ↗</span>
+        </a>
+      ))}
+    </div>
+    <p class="docs-empty" id="docs-empty" hidden>По этому запросу ничего не найдено.</p>
+    <p class="docs-count"><span id="docs-count">{entries.length}</span> материалов</p>
+  </section>
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#docs-search');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.docs-card'));
+    const empty = document.querySelector<HTMLElement>('#docs-empty');
+    const count = document.querySelector<HTMLElement>('#docs-count');
+    search?.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const match = (card.dataset.search ?? '').includes(query);
+        card.hidden = !match;
+        if (match) visible += 1;
+      }
+      if (empty) empty.hidden = visible !== 0;
+      if (count) count.textContent = String(visible);
+    });
+  </script>
+</BaseLayout>
