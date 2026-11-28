@@ -27,6 +27,7 @@ const currentPath = Astro.url.pathname.replace(base, '/');
       <nav class="top-nav" aria-label="Основная навигация">
         <a class:list={[{ active: currentPath === '/' }]} href={base}>Главная</a>
         <a class:list={[{ active: currentPath.startsWith('/products') }]} href={`${base}products/`}>Продукты</a>
+        <a class:list={[{ active: currentPath.startsWith('/docs') }]} href={`${base}docs/`}>Документация</a>
         <a class:list={[{ active: currentPath.startsWith('/about') }]} href={`${base}about/`}>О компании</a>
       </nav>
       <span class="header-note">OFFICIAL KNOWLEDGE BASE</span>
