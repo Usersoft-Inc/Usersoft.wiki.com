@@ -22,7 +22,8 @@ export const products: Product[] = [
     summaryEn: 'A Windows command shell with its own interface and set of internal commands.',
     description: 'Ранний CLI-проект Usersoft, созданный на Python с использованием встроенных BAT-сценариев. XionShell стал основой для логического продолжения линейки — настольного приложения XMD.',
     descriptionEn: 'An early Usersoft CLI project built with Python and embedded BAT scripts. XionShell became the foundation for XMD, the desktop successor in the same product line.',
-    tags: ['Python', 'Windows', 'CLI', 'Shell']
+    tags: ['Python', 'Windows', 'CLI', 'Shell'],
+    githubUrl: 'https://github.com/YG-Deaq17/Xion-Shell'
   },
   {
     slug: 'easyreserve', name: 'EasyReserve', category: 'Утилиты резервирования', categoryEn: 'Backup utilities', status: 'Released',
