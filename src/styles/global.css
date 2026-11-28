@@ -13,3 +13,7 @@
 :root[data-theme="coffee"]{--bg:#17120f;--panel:#241b16;--surface:#211812;--surface-raised:#30231a;--muted:#b09a87;--line:#49372a;--accent:#d9a66f;--text:#f7eadc}
 .header-tools{display:flex;align-items:center;gap:8px}.theme-select,.language-toggle{height:34px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:10px 'DM Mono',monospace;letter-spacing:.3px}.theme-select{max-width:112px;padding:0 8px}.language-toggle{min-width:40px;padding:0 9px;cursor:pointer;color:var(--accent);transition:background .2s,border-color .2s}.language-toggle:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:560px){.header-tools{margin-left:auto}.theme-select{max-width:96px}.site-header{position:relative}.top-nav{order:3}.brand{margin-right:auto}}
+
+/* Language-specific content */
+html[lang="ru"] [data-language="en"],html:not([lang="en"]) [data-language="en"]{display:none!important}
+html[lang="en"] [data-language="ru"]{display:none!important}
