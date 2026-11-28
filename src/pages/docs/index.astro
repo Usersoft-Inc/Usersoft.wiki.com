@@ -9,11 +9,11 @@ const entries = (await getCollection('docs', ({ data }) => !data.draft))
 <BaseLayout title="Документация" description="Статьи и техническая документация Usersoft Wiki.">
   <section class="page-intro">
     <div class="eyebrow">USERSOFT / KNOWLEDGE BASE</div>
-    <h1>Документация <em>и статьи.</em></h1>
-    <p>История проектов, технические сведения и редакционные материалы. Каждая статья хранится отдельно в Markdown.</p>
+    <h1 data-i18n="docs-title">Документация и статьи.</h1>
+    <p data-i18n="docs-lead">История проектов, технические сведения и редакционные материалы. Каждая статья хранится отдельно в Markdown.</p>
   </section>
   <section class="docs-browser">
-    <label class="docs-search-label" for="docs-search">Поиск по документации</label>
+    <label class="docs-search-label" data-i18n="docs-search-label" for="docs-search">Поиск по документации</label>
     <input id="docs-search" class="docs-search" type="search" placeholder="Название, продукт или тема..." autocomplete="off" />
     <div class="docs-results" id="docs-results" aria-live="polite">
       {entries.map((entry) => (
@@ -21,11 +21,11 @@ const entries = (await getCollection('docs', ({ data }) => !data.draft))
           <div class="docs-card-meta"><span>{entry.data.category}</span>{entry.data.product && <span>{entry.data.product}</span>}</div>
           <h2>{entry.data.title}</h2>
           <p>{entry.data.description}</p>
-          <span class="docs-card-open">Открыть статью ↗</span>
+          <span class="docs-card-open" data-i18n="docs-open">Открыть статью ↗</span>
         </a>
       ))}
     </div>
-    <p class="docs-empty" id="docs-empty" hidden>По этому запросу ничего не найдено.</p>
+    <p class="docs-empty" id="docs-empty" data-i18n="docs-empty" hidden>По этому запросу ничего не найдено.</p>
     <p class="docs-count"><span id="docs-count">{entries.length}</span> материалов</p>
   </section>
   <script>
