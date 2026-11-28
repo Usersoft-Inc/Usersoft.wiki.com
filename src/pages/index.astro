@@ -8,13 +8,13 @@ const base = import.meta.env.BASE_URL;
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow"><span class="pulse"></span> USERSOFT INCORPORATED · KNOWLEDGE BASE</div>
-      <h1>Технологии.<br /><em>История.</em> Документация.</h1>
-      <p class="hero-lead">Единое пространство знаний о программных продуктах Usersoft, их развитии, возможностях и технических особенностях.</p>
+      <h1 data-i18n="home-title">Технологии. История. Документация.</h1>
+      <p class="hero-lead" data-i18n="home-lead">Единое пространство знаний о программных продуктах Usersoft, их развитии, возможностях и технических особенностях.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href={`${base}products/`}>Исследовать продукты <span>↗</span></a>
-        <a class="button button-quiet" href={`${base}about/`}>О Usersoft</a>
+        <a class="button button-primary" data-i18n="home-products" href={`${base}products/`}>Исследовать продукты</a>
+        <a class="button button-quiet" data-i18n="home-about" href={`${base}about/`}>О Usersoft</a>
       </div>
-      <div class="hero-meta"><span>01 / KNOWLEDGE</span><span>RU · EN READY</span><span>EST. USERSOFT</span></div>
+      <div class="hero-meta"><span>01 / KNOWLEDGE</span><span>RU · EN</span><span>USERSOFT</span></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -27,8 +27,8 @@ const base = import.meta.env.BASE_URL;
   </section>
   <section class="section-block">
     <div class="section-heading">
-      <div><div class="eyebrow">THE ECOSYSTEM</div><h2>Каталог продуктов</h2></div>
-      <a class="text-link" href={`${base}products/`}>Все продукты <span>↗</span></a>
+      <div><div class="eyebrow">THE ECOSYSTEM</div><h2 data-i18n="catalog-title">Каталог продуктов</h2></div>
+      <a class="text-link" data-i18n="catalog-all" href={`${base}products/`}>Все продукты</a>
     </div>
     <div class="product-grid">
       {featured.map((product, index) => (
@@ -42,7 +42,7 @@ const base = import.meta.env.BASE_URL;
   </section>
   <section class="manifesto">
     <div class="eyebrow">ABOUT THIS WIKI</div>
-    <h2>Не просто список программ.<br /><em>Контекст каждого проекта.</em></h2>
+    <h2 data-i18n="manifesto-title">Не просто список программ. Контекст каждого проекта.</h2>
     <p>Здесь собираются история разработки, назначение, версии, функции и техническая документация. Подтверждённые сведения отделяются от планов и идей, чтобы база знаний оставалась полезной, а не превращалась в музей обещаний.</p>
   </section>
 </BaseLayout>
