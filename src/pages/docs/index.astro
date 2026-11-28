@@ -17,7 +17,7 @@ const entries = (await getCollection('docs', ({ data }) => !data.draft))
     <input id="docs-search" class="docs-search" type="search" placeholder="Название, продукт или тема..." autocomplete="off" />
     <div class="docs-results" id="docs-results" aria-live="polite">
       {entries.map((entry) => (
-        <a class="docs-card" href={`${base}docs/${entry.slug}/`} data-search={`${entry.data.title} ${entry.data.description} ${entry.data.category} ${entry.data.product ?? ''}`.toLowerCase()}>
+        <a class="docs-card" href={`${base}docs/${entry.slug}/`} data-search={`${entry.data.title} ${entry.data.description} ${entry.data.category} ${entry.data.product ?? ''} ${entry.body ?? ''}`.toLowerCase()}>
           <div class="docs-card-meta"><span>{entry.data.category}</span>{entry.data.product && <span>{entry.data.product}</span>}</div>
           <h2>{entry.data.title}</h2>
           <p>{entry.data.description}</p>
