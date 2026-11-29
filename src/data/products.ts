@@ -74,12 +74,12 @@ export const products: Product[] = [
   },
   {
     slug: 'xmd', name: 'XMD & XMD Commander', category: 'Системные инструменты', categoryEn: 'System tools', status: 'Released',
-    summary: 'Настольная командная среда Windows и панельный файловый менеджер.',
-    summaryEn: 'A Windows desktop command environment and a panel-based file manager.',
-    description: 'XMD — Desktop-продолжение XionShell. В комплект входят основная командная среда XMD и XMD Commander: файловый менеджер, работающий как встроенный компонент и отдельное приложение.',
-    descriptionEn: 'XMD is the desktop successor to XionShell. The pack includes the main XMD command environment and XMD Commander, a file manager that works both as an integrated component and a standalone application.',
-    tags: ['Python', 'Windows', 'Desktop', 'CLI'],
+    summary: 'XMD v2.1: графическая командная среда Windows и панельный файловый менеджер.',
+    summaryEn: 'XMD v2.1: a Windows graphical command environment and a panel-based file manager.',
+    description: 'XMD — Desktop-продолжение XionShell. Пакет версии 2.1 включает терминал с командами управления файлами, запуском CMD и PowerShell, а также XMD Commander со встроенным редактором. Commander работает как интегрированная панель и как самостоятельное приложение.',
+    descriptionEn: 'XMD is the desktop successor to XionShell. Version 2.1 includes a terminal with file-management commands and CMD/PowerShell sessions, plus XMD Commander with a built-in editor. Commander runs both as an integrated panel and as a standalone application.',
+    tags: ['Python', 'PyQt6', 'Windows', 'Desktop', 'Terminal', 'File manager'],
     githubUrl: 'https://github.com/Usersoft-Inc/XMD',
-    downloadUrl: 'https://github.com/Usersoft-Inc/XMD/releases/tag/XMD-V2.0'
+    downloadUrl: 'https://github.com/Usersoft-Inc/XMD/releases'
   }
 ];
